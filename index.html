@@ -1,0 +1,325 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практический справочник компьютерных неисправностей">
+
+  <title>IT Help Desk — Technical Knowledge Base</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- БОКОВАЯ ПАНЕЛЬ -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="#" data-view="home">
+      <b>IT<span>.</span></b>
+      <span>
+        <strong>HELP DESK</strong>
+        <small>TECHNICAL KNOWLEDGE BASE</small>
+      </span>
+    </a>
+
+    <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+
+    <nav>
+      <button class="nav active" data-view="home">⌂　Обзор</button>
+      <button class="nav" data-view="catalog">▦　Каталог проблем <i id="navCount"></i></button>
+      <button class="nav" data-view="diagnostics">⌁　Диагностика</button>
+      <button class="nav" data-view="favorites">☆　Избранное <i id="favCount">0</i></button>
+      <button class="nav" data-view="glossary">Aa　IT-словарь</button>
+      <button class="nav" data-view="tools">⌘　Инструменты</button>
+    </nav>
+
+    <div class="side-bottom">
+      <span class="live-dot"></span>
+      <div>
+        <b>База знаний доступна</b>
+        <small>Локальный режим · без входа</small>
+      </div>
+    </div>
+
+    <footer>
+      IT HELP DESK
+      <span>EDITION 01 / 2026</span>
+    </footer>
+
+  </aside>
+
+  <!-- ОСНОВНАЯ ЧАСТЬ -->
+  <main>
+
+    <header class="topbar">
+      <button id="menu" class="menu">☰</button>
+      <div id="crumb">Рабочее пространство　/　Обзор</div>
+      <span class="system"><i></i> Система готова</span>
+    </header>
+
+    <div class="content">
+
+      <!-- ГЛАВНАЯ СТРАНИЦА -->
+      <section class="view active" id="home">
+
+        <div class="hero">
+          <div>
+            <label>ЦЕНТР ТЕХНИЧЕСКИХ РЕШЕНИЙ</label>
+
+            <h1>Когда техника<br>даёт <em>сбой.</em></h1>
+
+            <p>
+              Понятные причины. Проверенные действия.
+              Системный подход к решению компьютерных неисправностей.
+            </p>
+
+            <div class="actions">
+              <button class="primary" data-view="catalog">
+                Открыть справочник　↗
+              </button>
+
+              <button class="secondary" data-view="diagnostics">
+                Начать диагностику　→
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-aside">
+            <small>01 / KNOWLEDGE BASE</small>
+
+            <strong>
+              ТЕХНОЛОГИИ<br>
+              ДОЛЖНЫ РАБОТАТЬ.<br>
+              <em>МЫ ЗНАЕМ,</em><br>
+              С ЧЕГО НАЧАТЬ.
+            </strong>
+
+            <small>ПРАКТИЧЕСКИЙ СПРАВОЧНИК　·　2026</small>
+          </div>
+        </div>
+
+        <!-- СТАТИСТИКА -->
+        <div class="metrics">
+
+          <div>
+            <small>НЕИСПРАВНОСТЕЙ</small>
+            <b id="mProblems">—</b>
+            <span>Практические инструкции</span>
+          </div>
+
+          <div>
+            <small>РАЗДЕЛОВ</small>
+            <b id="mCategories">—</b>
+            <span>От Windows до оборудования</span>
+          </div>
+
+          <div>
+            <small>ИНСТРУМЕНТОВ</small>
+            <b>8</b>
+            <span>Для первичной диагностики</span>
+          </div>
+
+          <div class="metric-accent">
+            <small>ДОСТУП К БАЗЕ</small>
+            <b>24/7</b>
+            <span><i class="live-dot"></i> Работает локально</span>
+          </div>
+
+        </div>
+
+        <!-- КАТЕГОРИИ -->
+        <div class="section-head">
+          <div>
+            <label>НАВИГАЦИЯ</label>
+            <h2>С чем нужна помощь?</h2>
+          </div>
+
+          <button class="link" data-view="catalog">
+            Все категории ↗
+          </button>
+        </div>
+
+        <div class="categories" id="categories"></div>
+
+        <!-- ПОПУЛЯРНЫЕ ПРОБЛЕМЫ -->
+        <div class="section-head recent-head">
+          <div>
+            <label>БЫСТРЫЙ ДОСТУП</label>
+            <h2>Популярные неисправности</h2>
+          </div>
+        </div>
+
+        <div id="popular" class="popular"></div>
+
+      </section>
+
+      <!-- КАТАЛОГ ПРОБЛЕМ -->
+      <section class="view" id="catalog">
+
+        <div class="intro">
+          <label>БАЗА ТЕХНИЧЕСКИХ ЗНАНИЙ / 02</label>
+
+          <h1>Каталог <em>проблем.</em></h1>
+
+          <p>
+            Выберите направление, найдите неисправность
+            и следуйте инструкции по её устранению.
+          </p>
+        </div>
+
+        <div class="toolbar">
+
+          <label class="search">
+            ⌕
+            <input
+              id="search"
+              placeholder="Название, симптом или код ошибки..."
+            >
+          </label>
+
+          <select id="level">
+            <option value="all">Любая сложность</option>
+            <option>Лёгкая</option>
+            <option>Средняя</option>
+            <option>Сложная</option>
+          </select>
+
+        </div>
+
+        <div class="catalog-layout">
+
+          <aside class="filters">
+            <label>КАТЕГОРИИ</label>
+            <div id="filterList"></div>
+          </aside>
+
+          <div>
+
+            <div class="result-top">
+              <span id="resultTitle">Все неисправности</span>
+              <span id="resultCount"></span>
+            </div>
+
+            <div class="problem-grid" id="problemGrid"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ПОДРОБНАЯ СТРАНИЦА НЕИСПРАВНОСТИ -->
+      <section class="view" id="article">
+
+        <button class="back" id="back">
+          ← Вернуться к каталогу
+        </button>
+
+        <div id="articleBody"></div>
+
+      </section>
+
+      <!-- ДИАГНОСТИКА -->
+      <section class="view" id="diagnostics">
+
+        <div class="intro">
+          <label>ПОШАГОВОЕ ОПРЕДЕЛЕНИЕ ПРИЧИНЫ / 03</label>
+
+          <h1>Начнём с <em>диагностики.</em></h1>
+
+          <p>
+            Ответьте на несколько вопросов.
+            Система подскажет, с какой проверки лучше начать.
+          </p>
+        </div>
+
+        <div class="diagnostic" id="diagnostic"></div>
+
+      </section>
+
+      <!-- ИЗБРАННОЕ -->
+      <section class="view" id="favorites">
+
+        <div class="intro">
+          <label>ВАША ПОДБОРКА / 04</label>
+
+          <h1>Избранные <em>решения.</em></h1>
+
+          <p>
+            Инструкции, сохранённые для быстрого доступа.
+          </p>
+        </div>
+
+        <div class="problem-grid" id="favoriteGrid"></div>
+
+      </section>
+
+      <!-- IT-СЛОВАРЬ -->
+      <section class="view" id="glossary">
+
+        <div class="intro">
+          <label>ТЕХНИЧЕСКАЯ БАЗА / 05</label>
+
+          <h1>Говорим на <em>IT.</em></h1>
+
+          <p>
+            Краткие объяснения терминов,
+            которые встречаются при диагностике компьютера.
+          </p>
+        </div>
+
+        <label class="search glossary-search">
+          ⌕
+          <input
+            id="glossarySearch"
+            placeholder="Найти термин..."
+          >
+        </label>
+
+        <div class="glossary" id="glossaryGrid"></div>
+
+      </section>
+
+      <!-- ИНСТРУМЕНТЫ -->
+      <section class="view" id="tools">
+
+        <div class="intro">
+          <label>СРЕДСТВА СИСТЕМНОГО АДМИНИСТРАТОРА / 06</label>
+
+          <h1>Рабочие <em>инструменты.</em></h1>
+
+          <p>
+            Встроенные средства Windows для проверки системы
+            и поиска причин неисправностей.
+          </p>
+        </div>
+
+        <div class="tool-grid" id="toolGrid"></div>
+
+      </section>
+
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer class="main-footer">
+      IT HELP DESK — KNOWLEDGE THAT WORKS.
+      <span>ПРАКТИЧЕСКИЙ СПРАВОЧНИК · 2026</span>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- УВЕДОМЛЕНИЯ -->
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
